@@ -1,6 +1,6 @@
 # Abby & Company
 
-> Abby & Company is a business located at 25801 Harper Avenue, Suite Abby, Saint Clair Shores, Michigan 48081. Call 586-359-7377.
+> Abby & Company is a business located at 25801 Harper Avenue, Suite Abby, Saint Clair Shores, Michigan 48081. Call 1-855-ABBY-555 (1-855-222-9555).
 
 ## Pages
 
@@ -12,5 +12,5 @@
 
 ## Contact
 
-- Phone: [586-359-7377](tel:+15863597377)
+- Phone: [1-855-ABBY-555 (1-855-222-9555)](tel:+18552229555)
 - Address: 25801 Harper Avenue, Suite Abby, Saint Clair Shores, MI 48081, USA
