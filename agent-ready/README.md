@@ -44,7 +44,7 @@ Vercel, GitHub Pages, your own server), you can upload `public/*` there instead.
   `PAGES` in `worker/worker.js`. Add any other real pages (services, booking, gallery…)
   to all three. Any page missing from `PAGES` will return 404.
 - **`llms.txt` / `index.md` summary**: add one sentence saying what the business does.
-- **`sameAs`** in the JSON-LD points to https://ibrowyourbrowz.com/. Remove it if that isn't the same business.
+- **Booking site**: https://abbybooking.com/ is linked as the booking site (JSON-LD `sameAs` + `ReserveAction`, footer, llms.txt).
 - **Email**: none added. If you have one, add `"email": "..."` to the JSON-LD and a `mailto:` link to the footer.
 - **Content-Signal**: set to `search=yes, ai-input=yes, ai-train=no`. Change it if you prefer something else.
 
