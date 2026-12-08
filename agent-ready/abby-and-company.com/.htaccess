@@ -1,0 +1,5 @@
+# abby-and-company.com: send every address to the SAME address on abbybooking.com.
+# (Today every address goes to the abbybooking.com homepage, so /robots.txt,
+#  /llms.txt, /sitemap.xml and missing pages all come back as the homepage.)
+RewriteEngine On
+RewriteRule ^(.*)$ https://abbybooking.com/$1 [R=301,L]

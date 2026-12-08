@@ -1,0 +1,17 @@
+# BEGIN Agent-ready
+# Paste at the VERY TOP of public_html/.htaccess on abbybooking.com,
+# above "# BEGIN LSCACHE" and "# BEGIN WordPress". Leave everything else as it is.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Agents that ask for Markdown get /index.md instead of the HTML homepage.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^$ /index.md [L]
+</IfModule>
+AddType text/markdown .md
+AddCharset UTF-8 .md .txt
+<IfModule mod_headers.c>
+<FilesMatch "\.md$">
+Header set Vary Accept
+</FilesMatch>
+</IfModule>
+# END Agent-ready
