@@ -83,7 +83,7 @@ a{color:inherit}
 .plain .face{grid-template-columns:1fr}
 .face::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:var(--dark,0);pointer-events:none}
 .over .face>*{visibility:hidden}
-.pic{order:2;display:block;margin:20px 20px 20px 0;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.pic{order:2;display:block;margin:20px 20px 20px 0;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.pic[href="#abby-ai-concierge"] img,.pic[href="#wheel-demo"] img{object-position:50% 5%}
 .whole{margin:0 26px 0 0;align-self:center}.whole img{height:auto;box-shadow:0 10px 30px #1019302e}
 .txt{display:flex;flex-direction:column;align-items:flex-start;padding:34px 36px 26px}
 .txt h3{font-size:clamp(32px,3.5vw,46px);line-height:1.04}.plain h3{font-size:clamp(36px,5vw,64px)}
