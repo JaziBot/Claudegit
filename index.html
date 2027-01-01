@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/italiana.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1798783933">
+<link rel="stylesheet" href="styles.css?v=1798786793">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yasmine Hass","url":"https://yasminehass.com/","jobTitle":"Founder","worksFor":[{"@type":"Organization","name":"ABBY & Company","url":"https://abbybooking.com"},{"@type":"Organization","name":"I Brow Your Browz","url":"https://ibrowyourbrowz.com"}]}</script>
 </head>
 <body>
@@ -63,7 +63,13 @@
     <h2>Everything I’ve built</h2>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <p class="vh" id="count" role="status"></p>
-    <div class="list" id="list"></div>
+    <div class="rolo" id="rolo" role="group" aria-roledescription="card file" aria-label="Projects">
+      <div class="deck" id="deck"></div>
+      <i class="axle" aria-hidden="true"></i>
+      <button class="knob" id="prev" type="button" aria-label="Previous card"></button>
+      <button class="knob" id="next" type="button" aria-label="Next card"></button>
+      <p class="tell"><b id="where"></b><span>Spin a knob, swipe, or tap a tab</span></p>
+    </div>
     <noscript><p>The full project list needs JavaScript. You can go straight to <a href="https://bookabby.com">BookAbby</a>, <a href="https://abbybooking.com">ABBY &amp; Company</a> and <a href="https://ibrowyourbrowz.com">I Brow Your Browz</a>.</p></noscript>
   </div>
 </section>
@@ -97,8 +103,21 @@
 <footer><div class="in"><span>© 2027 Yasmine Hass</span><a href="#home">Back to the top</a></div></footer>
 
 <dialog id="detail" aria-labelledby="d-title"></dialog>
-<script src="projects.js?v=1798783933"></script>
-<script src="app.js?v=1798783933"></script>
+<dialog id="ask" aria-labelledby="a-title">
+  <div class="close"><button type="button" data-x aria-label="Close">×</button></div>
+  <form id="askform" novalidate>
+    <h2 id="a-title"></h2><p class="lead">This one is private. Tell me who you are, and I’ll take a look.</p>
+    <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
+    <label>Why you’d like to see it <span>(optional)</span><textarea name="note" rows="3" maxlength="1000"></textarea></label>
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="say" role="alert"></p>
+    <button class="btn" type="submit">Send request</button>
+    <p class="small">Your name, email and note go to Yasmine, so she can answer you.</p>
+  </form>
+</dialog>
+<script src="projects.js?v=1798786793"></script>
+<script src="app.js?v=1798786793"></script>
 <script src="https://abbybooking.com/abby-design/abby-chat.js?v=12" defer></script>
 </body>
 </html>
