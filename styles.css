@@ -98,6 +98,7 @@ dialog::backdrop{background:#101930b8}
 .page .kind{color:var(--soft);font-size:16px;padding-right:60px}.page h2{font-size:clamp(40px,5.4vw,70px);margin:10px 0 18px}
 .page .lead{font-size:20px;line-height:1.5;max-width:28em}
 .page figure{margin:clamp(32px,5vw,56px) 0 0}.page figure img{width:100%}.page figure.tall img{max-width:340px;margin:auto}.page figure.square img{max-width:600px;margin:auto}
+.page .film video{display:block;width:100%;max-width:440px;height:auto;margin:auto;background:#fff}
 .page figcaption{color:var(--soft);font-size:16px;padding-top:12px;text-align:center}
 .page h3{font-size:30px;margin:clamp(36px,5vw,56px) 0 12px}.page .body{max-width:34em}
 .page ul{margin:0;padding:0;list-style:none;max-width:38em}.page li{padding:13px 0;border-bottom:1px solid var(--line)}

@@ -18,8 +18,8 @@ window.PROJECTS = [
     need: 'Clients have questions at every hour, and a cold chatbot was never going to feel like my studio. So I created Abby. She talks with clients, answers from what I taught her, and passes messages on to me.',
     role: 'Creator and builder',
     built: ['Her character, from the name and red hair to the cream and gold finish', 'Conversation by voice or chat, in several languages', 'Knowledge from my own treatment menu, care guides and policies', 'Clear limits. She never gives medical advice, and she tells clients when to contact their physician', 'A home on all three of my websites'],
-    screens: [{ src: 'assets/abby-concierge-card.webp', w: 890, h: 1120, alt: 'The Connect with ABBY card on a contact page, with a button to chat with her', note: 'How clients meet her' }],
-    link: { href: 'https://bookabby.com/contact', label: 'Meet Abby' } },
+    film: { src: 'https://abbybooking.com/wp-content/uploads/2026/12/abby-welcome.mp4', poster: 'assets/abby-welcome-poster.webp', w: 880, h: 1008, label: 'Abby’s welcome video', note: 'Press play to hear her say hello' },
+    link: { href: 'https://bookabby.com/contact', label: 'Chat with Abby' } },
 
   { slug: 'client-booking', title: 'ABBY × IBYB Client Booking', category: 'Apps', status: 'Earlier build',
     summary: 'An early client-facing booking build for both studio brands.',
