@@ -14,15 +14,24 @@ window.PROJECTS = [
 
   { slug: 'abby-ai-concierge', title: 'Abby, AI Concierge', category: 'AI agents', status: 'Live', tab: 'Abby AI',
     summary: 'The virtual concierge for my two studios, with her own look, voice and personality.',
-    cover: { src: 'assets/abby-concierge-cover.webp', w: 1400, h: 1000, alt: 'Abby, a robot with long red hair, green eyes and a cream and gold body, seated at a desk' },
+    cover: { src: 'assets/abby-cover.webp', w: 1400, h: 1000, alt: 'Abby, a robot with long red hair, green eyes and a cream and gold body, seated at a desk' },
     need: 'Clients have questions at every hour, and a cold chatbot was never going to feel like my studio. So I created Abby. She talks with clients, answers from what I taught her, and passes messages on to me.',
     role: 'Creator and builder',
     built: ['Her character, from the name and red hair to the cream and gold finish', 'Conversation by voice or chat, in several languages', 'Knowledge from my own treatment menu, care guides and policies', 'Clear limits. She never gives medical advice, and she tells clients when to contact their physician', 'A home on every one of my websites'],
     film: { src: 'https://abbybooking.com/wp-content/uploads/2026/12/abby-welcome.mp4', poster: 'assets/abby-welcome-poster.webp', w: 880, h: 1008, label: 'Abby’s welcome video', note: 'Press play to hear her say hello' },
     chat: 'Chat with Abby' },
 
+  { slug: 'brand-logos', title: 'Three Logos, One Studio', category: 'Branding', status: 'Live', tab: 'Logos', linkText: 'abbybooking.com',
+    summary: 'The logos for ABBY & Company, I Brow Your Browz and ABBY Training.',
+    cover: { src: 'assets/logos.webp', fit: true, w: 1200, h: 920, alt: 'The ABBY & Company, I Brow Your Browz and ABBY Training logos in black and gold' },
+    need: 'Three names share one studio. I wanted each one to stand on its own, and all three to look like family when you see them side by side.',
+    role: 'Founder and designer',
+    built: ['Black lettering with one gold moment in every name: the &, YOUR and TRAINING', 'A white gardenia that grows out of the Y in ABBY', 'A fine gold line underneath, with what each one does'],
+    link: { href: 'https://abbybooking.com', label: 'See it on ABBY & Company' } },
+
   { slug: 'client-booking', title: 'ABBY × IBYB Client Booking', category: 'Apps', status: 'Archived', tab: 'Client Booking', linkText: 'bookabby.com',
     summary: 'An early client-facing booking build for both studio brands.',
+    cover: { src: 'assets/logos-two.webp', fit: true, w: 1200, h: 640, alt: 'The ABBY & Company and I Brow Your Browz logos' },
     need: 'An earlier version of one booking page for both studios. Bookings now happen at BookAbby.',
     role: 'Founder and builder',
     link: { href: 'https://bookabby.com', label: 'Book at BookAbby' } },
@@ -83,6 +92,7 @@ window.PROJECTS = [
 
   { slug: 'wheel-black-friday', title: 'Wheel of Luxury · Black Friday', category: 'Interactive', status: 'Archived', tab: 'Black Friday', ask: true,
     summary: 'A branded spin-to-win campaign for ABBY & Company and I Brow Your Browz.',
+    cover: { src: 'assets/black-friday.webp', phone: 'assets/black-friday-phone.webp', w: 1199, h: 778, alt: 'Black Friday raffle poster: Yasmine Hass in burgundy velvet and pearls, drawing a brow on the Mona Lisa' },
     need: 'A Black Friday edition of the wheel, shared by both studios. The free demo shows how the wheel works.',
     role: 'Founder and builder',
     more: { slug: 'wheel-demo', label: 'See the free demo' } },
@@ -128,6 +138,7 @@ window.PROJECTS = [
 
   { slug: 'living-work-of-art', title: 'Living Work of Art', category: 'Creative projects', status: 'Pending', tab: 'Living Art', ask: true,
     summary: 'A digital proposal for a one-time cultural performance in Detroit.',
+    cover: { src: 'assets/living-work-of-art.webp', w: 1500, h: 845, alt: 'Living Work of Art poster: Yasmine Hass working on a brow inside a gold-framed glass case in a museum' },
     need: 'A proposed performance about the history of tattooing and its ties to art, beauty and identity. It is a proposal, and has not been staged or scheduled.',
     role: 'Artist and author' }
 ];

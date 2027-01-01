@@ -6,14 +6,14 @@
   const name = p => esc(p.title).replace(' · ', '\u00a0· ').replace('×', '<span class="x">×</span>'); // a line never starts with the dot
 
   // Everything I've built: a card file that spins. The cards are made from projects.js
-  const STOCK = { Websites: 'c-peri', Apps: 'c-sky', 'AI agents': 'c-ink', Interactive: 'c-tiff', Education: 'c-white', 'Studio tools': 'c-silver', 'Creative projects': 'c-blue' };
+  const STOCK = { Branding: 'c-white', Websites: 'c-peri', Apps: 'c-sky', 'AI agents': 'c-ink', Interactive: 'c-tiff', Education: 'c-white', 'Studio tools': 'c-silver', 'Creative projects': 'c-blue' };
   const linkTo = p => p.ask ? `<button type="button" data-ask="${p.slug}">Request to see it</button>` : p.chat ? `<button type="button" data-talk>${esc(p.chat)}</button>`
     : p.link || p.more ? `<a href="${esc((p.link || by[p.more.slug].link).href)}">${esc(p.linkText)}</a>` : esc(p.linkText);
   const rolo = $('rolo'), deck = $('deck'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const cards = all.map(p => {
     const el = document.createElement('article');
     el.className = `rc ${STOCK[p.category]}${p.cover ? '' : ' plain'}`; el.setAttribute('aria-label', p.title);
-    el.innerHTML = `<button class="tab" type="button">${esc(p.tab)}</button><div class="face">${p.cover ? `<a class="pic${p.cover.at ? ' whole' : ''}" href="#${p.slug}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover.src)}" alt="" draggable="false" loading="lazy"${p.cover.at ? ` style="object-position:${p.cover.at}"` : ''}></a>` : ''}
+    el.innerHTML = `<button class="tab" type="button">${esc(p.tab)}</button><div class="face">${p.cover ? `<a class="pic${p.cover.at ? ' whole' : ''}${p.cover.fit ? ' fit' : ''}" href="#${p.slug}" tabindex="-1" aria-hidden="true"><picture>${p.cover.phone ? `<source media="(max-width:679px)" srcset="${esc(p.cover.phone)}">` : ''}<img src="${esc(p.cover.src)}" alt="" draggable="false" loading="lazy"${p.cover.at ? ` style="object-position:${p.cover.at}"` : ''}></picture></a>` : ''}
       <div class="txt"><h3>${name(p).replace('\u00a0· ', '<br>')}</h3><p>${esc(p.summary)}</p>
       <dl><div><dt>Link</dt><dd>${linkTo(p)}</dd></div><div><dt>Status</dt><dd class="st ${p.status.toLowerCase().replace(' ', '-')}">${esc(p.status)}</dd></div></dl>
       <a class="go" href="#${p.slug}">${p.ask ? 'About this project' : 'See the project'}</a></div></div>`;
@@ -92,7 +92,7 @@
   deck.addEventListener('click', e => { const t = e.target.closest('.tab'), c = t && cards.find(c => c.tab === t); if (c) c.is ? location.hash = c.p.slug : spinTo(c.p); });
   rolo.addEventListener('keydown', e => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (by) { e.preventDefault(); go(by); } });
 
-  const cats = ['All', 'Websites', 'Apps', 'AI agents', 'Interactive', 'Education', 'Studio tools', 'Creative projects'];
+  const cats = ['All', 'Branding', 'Websites', 'Apps', 'AI agents', 'Interactive', 'Education', 'Studio tools', 'Creative projects'];
   $('filters').innerHTML = cats.map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
   const filter = k => {
     on = cards.filter(c => k === 'All' || c.p.category === k);
@@ -165,6 +165,29 @@
     if (ok) { form.classList.add('sent'); f.note.value = ''; say.textContent = `Thank you, ${who}. Your request is on its way to Yasmine. If she can share it, she’ll write to you at ${mail}.`; return; }
     const text = `Project: ${want.title}\nName: ${who}\nEmail: ${mail}\n\n${f.note.value.trim()}`;
     say.innerHTML = `That didn’t go through. <a href="mailto:contact@YasmineHass.com?subject=${encodeURIComponent('Request to see ' + want.title)}&body=${encodeURIComponent(text)}">Send it by email instead</a>`;
+  });
+
+  // Hire me: the same idea, for new work
+  const hire = $('hire'), hf = $('hireform'), hs = hf.querySelector('.say'), hb = hf.querySelector('.btn'); let hiredFrom = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-hire]'); if (!b) return;
+    e.preventDefault(); hiredFrom = b; hf.classList.remove('sent'); hs.textContent = ''; hire.showModal(); document.body.classList.add('locked'); hf.elements.name.focus();
+  });
+  hire.addEventListener('click', e => { if (e.target === hire || e.target.closest('[data-x]')) hire.close(); });
+  hire.addEventListener('close', () => { document.body.classList.remove('locked'); hiredFrom?.focus({ preventScroll: true }); });
+  hf.addEventListener('input', () => { if (!hf.classList.contains('sent')) hs.textContent = ''; });
+  hf.addEventListener('submit', async e => {
+    e.preventDefault(); const f = hf.elements, who = f.name.value.trim(), mail = f.email.value.trim(), idea = f.note.value.trim();
+    if (!who) { hs.textContent = 'Please enter your name.'; return f.name.focus(); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { hs.textContent = 'Please check your email address.'; return f.email.focus(); }
+    if (!idea) { hs.textContent = 'Please tell me a little about your idea.'; return f.note.focus(); }
+    const make = [...hf.querySelectorAll('[name=make]:checked')].map(c => c.value).join(', ') || 'Not chosen';
+    hb.disabled = true; hb.textContent = 'Sending…'; hs.textContent = '';
+    const data = new FormData(); for (const [k, v] of Object.entries({ kind: 'hire', name: who, email: mail, project: make, note: idea, website: f.website.value })) data.append(k, v);
+    let ok = false; try { const r = await fetch('request.php', { method: 'POST', body: data }); ok = r.ok && (await r.json()).ok === true; } catch { }
+    hb.disabled = false; hb.textContent = 'Send';
+    if (ok) { hf.classList.add('sent'); hf.reset(); hs.textContent = `Thank you, ${who}. Your idea is on its way to Yasmine. She’ll write to you at ${mail}.`; return; }
+    hs.innerHTML = `That didn’t go through. <a href="mailto:contact@YasmineHass.com?subject=${encodeURIComponent('Project inquiry from ' + who)}&body=${encodeURIComponent(`${idea}\n\nMaking: ${make}\nName: ${who}\nEmail: ${mail}`)}">Send it by email instead</a>`;
   });
 
   const copy = $('copy');

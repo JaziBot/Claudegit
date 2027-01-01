@@ -47,12 +47,14 @@ a{color:inherit}
 @media(hover:hover){.crafts .in>div:hover h2{transform:translateX(.12em);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}}
 
 /* One project per screen, each sliding over the last */
-.panel{position:sticky;top:66px;height:calc(100svh - 66px);min-height:520px;display:grid;grid-template-columns:1fr 1.22fr;text-decoration:none;overflow:hidden;background:var(--bg,#fff);box-shadow:0 -18px 50px #1019301f}
+.panel{position:sticky;top:66px;height:calc(100svh - 66px);min-height:520px;display:grid;grid-template-columns:1fr 1.22fr;text-decoration:none;overflow:hidden;background:var(--bg,#fff);box-shadow:0 -18px 50px #1019301f,0 110px 0 var(--bg,#fff)}
+/* Each project rests on screen before the next one arrives. The second shadow fills the strip that opens when a phone hides its address bar. */
+.panel+.panel{margin-top:44svh}.panel:last-child{box-shadow:0 -18px 50px #1019301f}
 .words{align-self:end;padding:0 clamp(24px,3.4vw,60px) clamp(36px,7svh,80px) var(--gut)}
 .words h2{font-size:clamp(38px,4.9vw,80px);line-height:1;letter-spacing:-.01em}.words p{font-size:clamp(17px,1.35vw,20px);line-height:1.45;margin:22px 0 20px;max-width:20em}
 .go{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}.panel:hover .go{text-decoration-thickness:2px}
-.shot{position:relative;overflow:hidden}.shot>img{width:100%;height:100%;object-fit:cover}
-.abby{background:linear-gradient(#8bb0cd,#b3d1e8 60%,#c4dcee)}.abby .shot{padding-top:min(3vh,26px)}.abby .shot>img{object-fit:contain;object-position:100% 100%}
+.shot{position:relative;overflow:hidden}.shot picture{display:contents}.shot>img,.shot picture>img{width:100%;height:100%;object-fit:cover}
+.abby{--bg:#c4dcee;background:linear-gradient(#8bb0cd,#b3d1e8 60%,#c4dcee)}.abby .shot{padding-top:min(3vh,26px)}.abby .shot img{object-fit:contain;object-position:100% 100%}
 .peri{--bg:var(--periwinkle)}.sky{--bg:var(--sky)}.ink{--bg:var(--ink);color:#fff}.tiff{--bg:var(--tiffany)}.silver{--bg:var(--silver)}
 .ink h2,.foil{background:var(--foil);background-size:240% 100%;background-position:30% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .panel:focus-visible{outline-offset:-6px}.ink:focus-visible{outline-color:#fff}
@@ -71,7 +73,7 @@ a{color:inherit}
 /* The card file. Each card hangs from the axle; the ones behind show their tabs */
 .work{overflow-x:clip}
 .rolo{--h:430px;--fan:176px;position:relative;z-index:0;max-width:920px;margin:clamp(34px,4vw,56px) auto 0;padding:calc(var(--fan) + 46px) 0 0}
-.deck{position:relative;height:var(--h);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.held .deck{cursor:grabbing}
+#deck{position:relative;height:var(--h);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.held #deck{cursor:grabbing}
 .rc,.pile{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform;color:var(--ink);background:var(--c);border-radius:0 0 12px 12px}
 .rc[hidden],.pile[hidden]{display:none}
 .rc{box-shadow:0 -1px 0 #ffffffb3 inset,0 -3px 12px #1019301f}
@@ -83,7 +85,7 @@ a{color:inherit}
 .plain .face{grid-template-columns:1fr}
 .face::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:var(--dark,0);pointer-events:none}
 .over .face>*{visibility:hidden}
-.pic{order:2;display:block;margin:20px 20px 20px 0;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.pic[href="#abby-ai-concierge"] img,.pic[href="#wheel-demo"] img{object-position:50% 5%}
+.pic{order:2;display:block;margin:20px 20px 20px 0;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.pic[href="#abby-ai-concierge"] img,.pic[href="#wheel-demo"] img{object-position:50% 5%}.pic picture{display:contents}.pic[href="#living-work-of-art"] img{object-position:35% 30%}.pic.fit{background:#fff}.pic.fit img{object-fit:contain;box-shadow:none}
 .whole{margin:0 26px 0 0;align-self:center}.whole img{height:auto;box-shadow:0 10px 30px #1019302e}
 .txt{display:flex;flex-direction:column;align-items:flex-start;padding:34px 36px 26px}
 .txt h3{font-size:clamp(32px,3.5vw,46px);line-height:1.04}.plain h3{font-size:clamp(36px,5vw,64px)}
@@ -115,6 +117,10 @@ a{color:inherit}
   .tell{margin-top:98px}
 }
 
+/* Tablets: the card keeps its two sides, and a poster is shown whole instead of trimmed */
+@media(min-width:680px) and (max-width:820px){.face{grid-template-columns:1fr 1.1fr;grid-template-rows:none}.pic{order:2;margin:20px 20px 20px 0}.whole{align-self:center;margin:0 20px 0 0}.pic.whole img{height:auto}.txt{padding:26px 22px 16px 26px}}
+@media(min-width:680px) and (max-width:1240px){.pic[href="#living-work-of-art"],.pic[href="#wheel-black-friday"]{align-self:center;margin:0 24px 0 0}.pic[href="#living-work-of-art"] img,.pic[href="#wheel-black-friday"] img{height:auto;object-fit:fill;box-shadow:0 10px 30px #1019302e}}
+
 /* Asking to see a private project */
 #ask{width:min(560px,calc(100% - 32px))}
 #askform{padding:clamp(28px,6vw,48px)}#askform h2{font-size:clamp(32px,5vw,44px);padding-right:44px}#askform .lead{margin:14px 0 24px;font-size:18px;line-height:1.5}
@@ -123,6 +129,17 @@ a{color:inherit}
 #askform .trap{position:absolute;left:-9999px;width:1px;min-height:0;height:1px}
 .say{min-height:26px;margin:16px 0 10px;color:#9a2a1f}.sent .say{color:var(--ink);font-size:20px;line-height:1.45;margin:8px 0 0}.sent label,.sent .btn,.sent .lead,.sent .small{display:none!important}
 #askform .small{margin-top:16px;font-size:15px;line-height:1.45;color:var(--soft)}
+
+/* Hire me: the same form style, with a few things to tap */
+#hire{width:min(600px,calc(100% - 32px))}
+#hireform{padding:clamp(28px,6vw,48px)}#hireform h2{font-size:clamp(32px,5vw,44px);padding-right:44px}#hireform .lead{margin:14px 0 24px;font-size:18px;line-height:1.5}
+#hireform label{display:block;margin-top:16px;font-weight:500}#hireform fieldset{border:0;margin:22px 0 0;padding:0}#hireform legend{padding:0;font-weight:500}
+#hireform input:not([type=checkbox]),#hireform textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid #8b98ad;border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.4 var(--text)}#hireform textarea{resize:vertical}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#hireform .picks label{position:relative;margin:0;font-weight:400}
+.picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.picks span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #8b98ad}
+.picks input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.picks input:focus-visible+span{outline:2px solid #2b4acb;outline-offset:3px}
+#hireform .trap{position:absolute!important;left:-9999px;width:1px!important;min-height:0!important;height:1px}#hireform .small{margin-top:16px;font-size:15px;line-height:1.45;color:var(--soft)}
+.sent fieldset{display:none}
 
 /* About */
 .about{position:relative;background:var(--ink);color:#fff;padding:clamp(80px,11vw,180px) var(--gut)}
@@ -170,7 +187,7 @@ dialog::backdrop{background:#101930b8}
   .shot.duo>img:first-child{width:128%;left:16%;top:9%}.shot.duo>img:last-child{height:86%;left:7%;bottom:-9%;border-radius:16px}
   .story{columns:1}.mail{font-size:min(5.7vw,40px)}
 }
-@media(max-width:820px) and (max-height:620px){.panel{position:relative;top:0;height:auto}.shot{aspect-ratio:1.2}}
+@media(max-width:820px) and (max-height:620px){.panel,.panel+.panel{position:relative;top:0;height:auto;margin-top:0}.shot{aspect-ratio:1.2}}
 @media(max-width:560px){.top{padding:0 18px;gap:10px}.top nav{gap:14px;font-size:15px}.mark{font-size:21px}.page h2{font-size:34px}}
 @media(max-width:350px){.top nav{gap:10px;font-size:14px}.mark{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

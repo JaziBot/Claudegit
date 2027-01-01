@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/italiana.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1798788804">
+<link rel="stylesheet" href="styles.css?v=1798830241">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yasmine Hass","url":"https://yasminehass.com/","jobTitle":"Founder","worksFor":[{"@type":"Organization","name":"ABBY & Company","url":"https://abbybooking.com"},{"@type":"Organization","name":"I Brow Your Browz","url":"https://ibrowyourbrowz.com"}]}</script>
 </head>
 <body>
@@ -50,10 +50,10 @@
 </section>
 
 <section class="deck" id="selected" aria-label="Selected work">
-  <a class="panel abby" href="#abby-ai-concierge"><div class="words"><h2>Abby, AI Concierge</h2><p>I gave my studios a concierge with her own look, voice and personality.</p><span class="go">See the project</span></div><div class="shot"><img src="assets/abby-concierge-seat.webp" width="1024" height="1173" loading="lazy" alt="Abby, a robot with long red hair, green eyes and a cream and gold body, seated at a desk"></div></a>
+  <a class="panel abby" href="#abby-ai-concierge"><div class="words"><h2>Abby, AI Concierge</h2><p>I gave my studios a concierge with her own look, voice and personality.</p><span class="go">See the project</span></div><div class="shot"><picture><source media="(max-width:820px)" srcset="assets/abby-seat-full.webp"><img src="assets/abby-seat.webp" width="1122" height="1284" loading="lazy" alt="Abby, a robot with long red hair, green eyes and a cream and gold body, seated at a desk"></picture></div></a>
   <a class="panel peri" href="#bookabby"><div class="words"><h2>BookAbby</h2><p>One app where two studios share every booking.</p><span class="go">See the project</span></div><div class="shot duo"><img src="assets/bookabby.webp" width="1374" height="784" loading="lazy" alt="BookAbby on a computer, with one service menu for both studios"><img src="assets/bookabby-phone.webp" width="485" height="766" loading="lazy" alt="BookAbby on a phone"></div></a>
   <a class="panel sky" href="#lily-and-wings"><div class="words"><h2>Lily and Wings That Grew</h2><p>A children’s story I wrote, with pages that really turn.</p><span class="go">See the project</span></div><div class="shot"><img src="assets/lily.webp" width="1200" height="1200" loading="lazy" style="object-position:50% 46%" alt="Lily offering a yellow flower to a smiling white duck"></div></a>
-  <a class="panel ink" href="#wheel-christmas"><div class="words"><h2>Wheel of Luxury</h2><p>A spin-to-win holiday campaign, designed and built to play live.</p><span class="go">See the project</span></div><div class="shot"><img src="assets/wheel.webp" width="924" height="632" loading="lazy" style="object-position:88% 50%" alt="A gold prize wheel with a velvet bow and wrapped gifts"></div></a>
+  <a class="panel ink" href="#wheel-demo"><div class="words"><h2>Wheel of Luxury</h2><p>A spin-to-win holiday campaign, designed and built to play live.</p><span class="go">See the project</span></div><div class="shot"><img src="assets/wheel.webp" width="924" height="632" loading="lazy" style="object-position:88% 50%" alt="A gold prize wheel with a velvet bow and wrapped gifts"></div></a>
   <a class="panel tiff" href="#abby-academy-esthetics"><div class="words"><h2>ABBY Academy</h2><p>Two online courses with short lessons, quick checks and progress that saves.</p><span class="go">See the project</span></div><div class="shot"><img src="assets/academy-model.webp" width="1400" height="933" loading="lazy" style="object-position:50% 40%" alt="Portrait of a woman with glowing skin, full brows and dark wavy hair"></div></a>
   <a class="panel silver" href="#abby-and-company"><div class="words"><h2>ABBY &amp; Company</h2><p>My own brand, from the name to the website.</p><span class="go">See the project</span></div><div class="shot"><img src="assets/gardenia.webp" width="988" height="551" loading="lazy" style="object-position:72% 50%" alt="A white gardenia on a dark background"></div></a>
 </section>
@@ -95,7 +95,7 @@
     <h2>Bring me the idea.</h2>
     <p>I take branding, websites, apps, interactive booking experiences, children’s storybooks and coloring books, and AI agents to the next level.</p>
     <a class="mail" href="mailto:contact@YasmineHass.com?subject=Project%20inquiry">contact@YasmineHass.com</a>
-    <div class="acts"><a class="btn" href="mailto:contact@YasmineHass.com?subject=Project%20inquiry">Hire me</a><button class="quiet" id="copy" type="button">Copy address</button></div>
+    <div class="acts"><a class="btn" href="mailto:contact@YasmineHass.com?subject=Project%20inquiry" data-hire>Hire me</a><button class="quiet" id="copy" type="button">Copy address</button></div>
   </div>
 </section>
 </main>
@@ -103,6 +103,28 @@
 <footer><div class="in"><span>© 2027 Yasmine Hass</span><a href="#home">Back to the top</a></div></footer>
 
 <dialog id="detail" aria-labelledby="d-title"></dialog>
+<dialog id="hire" aria-labelledby="h-title">
+  <div class="close"><button type="button" data-x aria-label="Close">×</button></div>
+  <form id="hireform" novalidate>
+    <h2 id="h-title">Bring me the idea.</h2>
+    <p class="lead">Tell me what you have in mind, and I’ll write back.</p>
+    <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
+    <fieldset><legend>What would you like to make?</legend><div class="picks">
+      <label><input type="checkbox" name="make" value="Branding"><span>Branding</span></label>
+      <label><input type="checkbox" name="make" value="Website"><span>Website</span></label>
+      <label><input type="checkbox" name="make" value="App or booking"><span>App or booking</span></label>
+      <label><input type="checkbox" name="make" value="AI agent"><span>AI agent</span></label>
+      <label><input type="checkbox" name="make" value="Storybook or coloring book"><span>Storybook or coloring book</span></label>
+      <label><input type="checkbox" name="make" value="Something else"><span>Something else</span></label>
+    </div></fieldset>
+    <label>Your idea<textarea name="note" rows="4" maxlength="1000" required></textarea></label>
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="say" role="alert"></p>
+    <button class="btn" type="submit">Send</button>
+    <p class="small">Your name, email and idea go to Yasmine, so she can answer you.</p>
+  </form>
+</dialog>
 <dialog id="ask" aria-labelledby="a-title">
   <div class="close"><button type="button" data-x aria-label="Close">×</button></div>
   <form id="askform" novalidate>
@@ -116,8 +138,8 @@
     <p class="small">Your name, email and note go to Yasmine, so she can answer you.</p>
   </form>
 </dialog>
-<script src="projects.js?v=1798788804"></script>
-<script src="app.js?v=1798788804"></script>
+<script src="projects.js?v=1798830241"></script>
+<script src="app.js?v=1798830241"></script>
 <script src="https://abbybooking.com/abby-design/abby-chat.js?v=12" defer></script>
 </body>
 </html>
