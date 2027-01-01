@@ -30,7 +30,7 @@
       ${p.built ? `<h3>What I built</h3><ul>${p.built.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
       ${p.film ? `<figure class="tall film"><video controls playsinline preload="none" src="${esc(p.film.src)}" poster="${esc(p.film.poster)}" width="${p.film.w}" height="${p.film.h}" aria-label="${esc(p.film.label)}"></video><figcaption>${esc(p.film.note)}</figcaption></figure>` : ''}
       ${(p.screens || []).map(s => pic(s)).join('')}
-      <div class="acts">${p.link ? `<a class="btn" href="${esc(p.link.href)}">${esc(p.link.label)}</a>` : ''}${p.more ? `<a class="btn" href="#${p.more.slug}">${esc(p.more.label)}</a>` : ''}<a class="quiet" href="#${after.slug}">Next project</a></div></div>`;
+      <div class="acts">${p.chat ? `<button class="btn" type="button" data-abby>${esc(p.chat)}</button>` : ''}${p.link ? `<a class="btn" href="${esc(p.link.href)}">${esc(p.link.label)}</a>` : ''}${p.more ? `<a class="btn" href="#${p.more.slug}">${esc(p.more.label)}</a>` : ''}<a class="quiet" href="#${after.slug}">Next project</a></div></div>`;
     if (!box.open) { from = document.activeElement; box.showModal(); document.body.classList.add('locked'); }
     box.scrollTop = 0; $('d-title').focus({ preventScroll: true });
   };
