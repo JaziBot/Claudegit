@@ -17,7 +17,36 @@ foreach ([["$dir/yh-req-$ip", 5, 3600], ["$dir/yh-req-all", 60, 86400]] as [$f, 
   if (count($t) >= $max) done(429, false);
   $t[] = time(); @file_put_contents($f, implode("\n", $t), LOCK_EX);
 }
-$body = "$name asked to see a private project on YasmineHass.com.\n\nProject: $project\nName: $name\nEmail: $email\n\n" . ($note !== '' ? "Their note:\n$note\n\n" : '') . "To share it, reply to this email. Your reply goes to $email.\nNothing was shared with them automatically.\n";
-$head = ['From' => 'YasmineHass.com <contact@yasminehass.com>', 'Reply-To' => $email, 'Content-Type' => 'text/plain; charset=UTF-8'];
-$ok = mail('contact@yasminehass.com', '=?UTF-8?B?' . base64_encode("Request to see $project") . '?=', $body, $head, '-fcontact@yasminehass.com');
+$subject = "Request to see $project";
+$body = "$name asked to see a private project on YasmineHass.com.\n\nProject: $project\nName: $name\nEmail: $email\n\n" . ($note !== '' ? "Their note:\n$note\n\n" : '') . "To share it, write to $email.\nNothing was shared with them automatically.\n";
+$h = fn($v) => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$to = 'mailto:' . str_replace('%40', '@', rawurlencode($email)) . '?subject=' . rawurlencode("$project, as you requested");
+$html = '<div style="font:16px/1.55 Helvetica,Arial,sans-serif;color:#101930;max-width:520px">'
+  . '<p style="margin:0 0 18px">' . $h($name) . ' asked to see a private project on YasmineHass.com.</p>'
+  . '<p style="margin:0 0 18px"><b>Project:</b> ' . $h($project) . '<br><b>Name:</b> ' . $h($name) . '<br><b>Email:</b> ' . $h($email) . '</p>'
+  . ($note !== '' ? '<p style="margin:0 0 18px"><b>Their note:</b><br>' . nl2br($h($note)) . '</p>' : '')
+  . '<p style="margin:0 0 18px"><a href="' . $h($to) . '" style="display:inline-block;padding:13px 22px;background:#101930;color:#ffffff;border:1px solid #dcc39a;text-decoration:none">Write to ' . $h($name) . '</a></p>'
+  . '<p style="margin:0;color:#4b5872;font-size:14px">Use the button to answer them; a normal reply comes back to you. Nothing was shared with them automatically.</p></div>';
+
+// Sent through the real mailbox, so it lands in the inbox. The key is a file outside the public folder, never in this code.
+function send_by_mailbox($subject, $body, $html) {
+  if (!preg_match('~^(.+?)/public_html(/|$)~', __DIR__, $m)) return false;
+  $file = glob($m[1] . '/mail-key-*.txt')[0] ?? ''; // beside public_html, so no web address reaches it
+  $key = trim((string)@file_get_contents($file));
+  if ($key === '') return false;
+  if ((@fileperms($file) & 0077) !== 0) @chmod($file, 0600);
+  $c = curl_init((getenv('YH_MAIL_API') ?: 'https://api.mail.hostinger.com') . '/api/v1/mailboxes/AC5a30edd6998834d35971795e2c9f/send');
+  curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 12,
+    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $key, 'Content-Type: application/json', 'Accept: application/json'],
+    CURLOPT_POSTFIELDS => json_encode(['to' => ['contact@yasminehass.com'], 'displayName' => 'YasmineHass.com', 'subject' => $subject, 'text' => $body, 'html' => $html], JSON_INVALID_UTF8_SUBSTITUTE)]);
+  curl_exec($c); $code = curl_getinfo($c, CURLINFO_RESPONSE_CODE); curl_close($c);
+  if ($code >= 200 && $code < 300) return true;
+  error_log("YasmineHass.com request form: mailbox sending answered $code, used the backup way");
+  return false;
+}
+$ok = send_by_mailbox($subject, $body, $html);
+if (!$ok) { // backup, so no request is lost; this one may land in Junk
+  $head = ['From' => 'YasmineHass.com <contact@yasminehass.com>', 'Reply-To' => $email, 'Content-Type' => 'text/plain; charset=UTF-8'];
+  $ok = mail('contact@yasminehass.com', '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $head, '-fcontact@yasminehass.com');
+}
 done($ok ? 200 : 500, $ok);
