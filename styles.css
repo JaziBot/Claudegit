@@ -49,7 +49,7 @@ a{color:inherit}
 /* One project per screen, each sliding over the last */
 .panel{position:sticky;top:66px;height:calc(100svh - 66px);min-height:520px;display:grid;grid-template-columns:1fr 1.22fr;text-decoration:none;overflow:hidden;background:var(--bg,#fff);box-shadow:0 -18px 50px #1019301f,0 110px 0 var(--bg,#fff)}
 /* Each project rests on screen before the next one arrives. The second shadow fills the strip that opens when a phone hides its address bar. */
-.panel+.panel{margin-top:44svh}.panel:last-child{box-shadow:0 -18px 50px #1019301f}
+#selected{clip-path:inset(-60px 0 1px)}.panel+.panel{margin-top:44svh}.panel:last-child{box-shadow:0 -18px 50px #1019301f}
 .words{align-self:end;padding:0 clamp(24px,3.4vw,60px) clamp(36px,7svh,80px) var(--gut)}
 .words h2{font-size:clamp(38px,4.9vw,80px);line-height:1;letter-spacing:-.01em}.words p{font-size:clamp(17px,1.35vw,20px);line-height:1.45;margin:22px 0 20px;max-width:20em}
 .go{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}.panel:hover .go{text-decoration-thickness:2px}
@@ -120,6 +120,7 @@ a{color:inherit}
 /* Tablets: the card keeps its two sides, and a poster is shown whole instead of trimmed */
 @media(min-width:680px) and (max-width:820px){.face{grid-template-columns:1fr 1.1fr;grid-template-rows:none}.pic{order:2;margin:20px 20px 20px 0}.whole{align-self:center;margin:0 20px 0 0}.pic.whole img{height:auto}.txt{padding:26px 22px 16px 26px}}
 @media(min-width:680px) and (max-width:1240px){.pic[href="#living-work-of-art"],.pic[href="#wheel-black-friday"]{align-self:center;margin:0 24px 0 0}.pic[href="#living-work-of-art"] img,.pic[href="#wheel-black-friday"] img{height:auto;object-fit:fill;box-shadow:0 10px 30px #1019302e}}
+@media(min-width:441px) and (max-width:679px){.pic[href="#wheel-black-friday"]{background:#16050a}.pic[href="#wheel-black-friday"] img{object-fit:contain}}
 
 /* Asking to see a private project */
 #ask{width:min(560px,calc(100% - 32px))}
