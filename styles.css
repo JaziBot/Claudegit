@@ -75,8 +75,11 @@ a{color:inherit}
 /* About */
 .about{position:relative;background:var(--ink);color:#fff;padding:clamp(80px,11vw,180px) var(--gut)}
 .about blockquote{margin:0;font:400 clamp(28px,4.2vw,68px)/1.16 var(--title);letter-spacing:-.01em;text-wrap:balance;padding-bottom:.1em}
-.me{display:grid;grid-template-columns:1fr 1.25fr;gap:20px clamp(36px,7vw,110px);align-items:start;margin-top:clamp(56px,8vw,120px)}
-.me p{font-size:clamp(18px,1.5vw,21px);color:#dbe5f2;max-width:34em;padding-top:10px}
+.about h2{margin:0 0 clamp(26px,3vw,44px)}
+.story{columns:2;column-gap:clamp(36px,7vw,110px);margin-top:clamp(52px,7vw,108px)}
+.story p{margin:0 0 1.15em;font-size:clamp(18px,1.4vw,20px);line-height:1.62;color:#dbe5f2;orphans:3;widows:3}
+.story .line{font:400 clamp(26px,2.4vw,36px)/1.2 var(--title);color:var(--champagne);margin:.2em 0 .7em;break-after:avoid;break-inside:avoid}
+.about .end{margin:clamp(34px,4.5vw,72px) 0 0;font:400 clamp(25px,2.9vw,46px)/1.25 var(--title);text-wrap:balance;max-width:24em}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.foil,.ink h2{animation:sheen linear both;animation-timeline:view()}@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}}}
 
 /* Inquire */
@@ -113,7 +116,7 @@ dialog::backdrop{background:#101930b8}
   .panel{grid-template-columns:1fr;grid-template-rows:1fr auto;min-height:500px}.shot{order:-1}.words{padding:24px var(--gut) 26px}
   .words h2{font-size:clamp(32px,9.2vw,64px)}.words p{margin:12px 0 6px}
   .shot.duo>img:first-child{width:128%;left:16%;top:9%}.shot.duo>img:last-child{height:86%;left:7%;bottom:-9%;border-radius:16px}
-  .me{grid-template-columns:1fr}.mail{font-size:min(5.7vw,40px)}
+  .story{columns:1}.mail{font-size:min(5.7vw,40px)}
   .row{grid-template-columns:1fr;gap:3px;padding:19px 0}.row p{display:none}.row span{text-align:left}
 }
 @media(max-width:820px) and (max-height:620px){.panel{position:relative;top:0;height:auto}.shot{aspect-ratio:1.2}}
