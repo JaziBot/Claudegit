@@ -1,0 +1,15 @@
+/* ABBY Training homepage. Colors and fonts match abbybooking.com. */
+@font-face{font-family:'Cormorant Garamond';src:url(assets/cormorant-garamond.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(assets/cormorant-garamond-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(assets/jost.woff2) format('woff2');font-weight:100 900;font-display:swap}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:#faf8f4;overflow-wrap:break-word}
+summary::-webkit-details-marker{display:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:#1c1917;color:#fff;padding:12px 18px;font:500 16px Jost,sans-serif}.skip:focus{top:12px;color:#fff}
+body{margin:0}
+a{color:#1c1917}a:hover{color:#7d5c22}
+.narrow{display:none}
+@container (max-width:900px){.wide{display:none!important}.narrow{display:block}.row{gap:20px!important}.row>img{width:108px!important;height:150px!important}.row>div{flex:1 1 190px!important}.row h3{font-size:30px!important}.face{-webkit-mask-image:none!important;mask-image:none!important;height:auto!important;aspect-ratio:1/1.02}.hero{min-height:0!important}.say,.face{flex-basis:100%!important}.say{padding-top:28px!important;padding-bottom:120px!important}}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #b8862f;outline-offset:3px}
+@container (max-width:900px){.say{padding-bottom:56px!important}}
